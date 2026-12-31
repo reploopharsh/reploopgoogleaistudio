@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100dvh;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+  }
+
+  #root {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@keyframes rhythmBlurIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+.animate-rhythm-in {
+  animation: rhythmBlurIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-rhythm-in-delayed {
+  animation: rhythmBlurIn 540ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both;
+}
+
+@keyframes rhythmSlideUp {
+  0% {
+    transform: translateY(56px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-rhythm-glide {
+  animation: rhythmSlideUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

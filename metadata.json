@@ -1,0 +1,6 @@
+{
+  "name": "Rhythm — Biology & Schedule",
+  "description": "An interactive circadian energy narrative and daily schedule planner pairing personal biology with daily focus blocks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
